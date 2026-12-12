@@ -533,7 +533,7 @@ class Host {
         RGFX_VERSION, (unsigned long long)(size_ >> 20), (unsigned long long)features_,
         features_ext_, (unsigned long long)taken_, info.version);
     // Surfaces in place need both of the device: its use of their pages, and a cache of its own.
-    surfaces_in_place_ = ram_size_ != 0 && (features_ & RGFX_FEATURE_SURFACE_PAGES) &&
+    surfaces_in_place_ = false && ram_size_ != 0 && (features_ & RGFX_FEATURE_SURFACE_PAGES) &&
                          (features_ & RGFX_FEATURE_SURFACE_CACHE);
     say("surfaces: %s (surface RAM %llu MiB, linear textures' rows aligned to %u bytes)",
         surfaces_in_place_ ? "in place, cached" : "copied", (unsigned long long)(ram_size_ >> 20),
