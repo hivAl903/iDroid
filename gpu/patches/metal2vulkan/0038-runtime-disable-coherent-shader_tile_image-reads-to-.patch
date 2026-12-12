@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: hivAl903 <hivAl903@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 23:13:07 +0700
+Subject: [PATCH] runtime: disable coherent shader_tile_image reads to avoid
+ Mali-G720 device loss
+
+---
+ crates/metal2vulkan-runtime/src/floor.rs | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/crates/metal2vulkan-runtime/src/floor.rs b/crates/metal2vulkan-runtime/src/floor.rs
+index d79f34a94f254229b57aba0740be382467e0c277..511f9559033676d634977b9d72a0ca781456a477 100644
+--- a/crates/metal2vulkan-runtime/src/floor.rs
++++ b/crates/metal2vulkan-runtime/src/floor.rs
+@@ -1445,6 +1445,7 @@ unsafe fn query(
+         queried.vulkan12.p_next = std::ptr::null_mut();
+         queried.generated_commands.p_next = std::ptr::null_mut();
+         queried.tile_image.p_next = std::ptr::null_mut();
++        queried.tile_image.shader_tile_image_coherent_read_accelerated = vk::FALSE;
+         // An extension's feature structure may be read only from a device that lists the
+         // extension; on another, its features stay false.
+         let listed = |extension: &CStr| {
