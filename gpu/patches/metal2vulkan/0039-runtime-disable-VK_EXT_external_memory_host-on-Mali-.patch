@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: hivAl903 <hivAl903@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 23:42:02 +0700
+Subject: [PATCH] runtime: disable VK_EXT_external_memory_host on Mali-G720
+
+---
+ crates/metal2vulkan-runtime/src/import.rs | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/crates/metal2vulkan-runtime/src/import.rs b/crates/metal2vulkan-runtime/src/import.rs
+index 099d24eddee338996c6ff5ba616ad7f4c9adb6c3..b16ee8ef6f04a2c8c8ee4073e954e8d7aad3201c 100644
+--- a/crates/metal2vulkan-runtime/src/import.rs
++++ b/crates/metal2vulkan-runtime/src/import.rs
+@@ -169,7 +169,8 @@ impl Imports {
+                 .external_memory_features
+                 .contains(vk::ExternalMemoryFeatureFlags::IMPORTABLE)
+         };
+-        let host = (enabled(ash::ext::external_memory_host::NAME)
++        let host_import_enabled = false;
++        let host = (host_import_enabled && enabled(ash::ext::external_memory_host::NAME)
+             && importable(ImportHandle::HostMemory))
+         .then(|| {
+             let mut host = vk::PhysicalDeviceExternalMemoryHostPropertiesEXT::default();
