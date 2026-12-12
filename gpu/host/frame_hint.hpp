@@ -209,6 +209,7 @@ class FrameHint {
 
   // A refused setThreads leaves the previous session in place.
   bool try_threads(const std::vector<int32_t>& want, size_t count) {
+    if (count > 32) count = 32;
     if (session_) {
       if (seams_.set_threads(session_, want.data(), count) != 0) return false;
     } else {
